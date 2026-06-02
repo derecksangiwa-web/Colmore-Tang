@@ -1,578 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Colmore Tang Construction</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --black: #0a0a0a;
-    --white: #f5f2ed;
-    --gold: #c9a84c;
-    --gold-light: #e8c97a;
-    --steel: #2a2d35;
-    --mid: #6b6e78;
-    --accent: #d4521a;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 24px 48px;
-    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
-    backdrop-filter: blur(2px);
-  }
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-  }
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-  .nav-links a {
-    color: var(--white); text-decoration: none; font-size: 0.8rem;
-    letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7;
-    transition: opacity 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { opacity: 1; color: var(--gold); }
-
-  .nav-cta {
-    background: var(--gold); color: var(--black);
-    border: none; padding: 10px 22px;
-    font-family: 'DM Sans', sans-serif; font-size: 0.78rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    cursor: pointer; font-weight: 500;
-    transition: background 0.2s;
-    text-decoration: none;
-  }
-  .nav-cta:hover { background: var(--gold-light); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-left {
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 160px 60px 80px 60px;
-    position: relative; z-index: 2;
-  }
-
-  .hero-tag {
-    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 20px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .hero-tag::before {
-    content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
-  }
-
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(4rem, 7vw, 7rem);
-    line-height: 0.92;
-    letter-spacing: 0.02em;
-    margin-bottom: 28px;
-  }
-  .hero-title span { color: var(--gold); }
-
-  .hero-desc {
-    font-size: 1rem; line-height: 1.7;
-    color: rgba(245,242,237,0.6);
-    max-width: 400px;
-    margin-bottom: 44px;
-  }
-
-  .hero-actions { display: flex; gap: 16px; align-items: center; }
-
-  .btn-primary {
-    background: var(--gold); color: var(--black);
-    padding: 14px 32px; font-size: 0.82rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    font-weight: 500; cursor: pointer; border: none;
-    transition: background 0.2s, transform 0.2s;
-    text-decoration: none; display: inline-block;
-  }
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-  .btn-secondary {
-    color: var(--white); font-size: 0.82rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    text-decoration: none; opacity: 0.6;
-    transition: opacity 0.2s;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .btn-secondary::after { content: '→'; }
-  .btn-secondary:hover { opacity: 1; }
-
-  .hero-right {
-    position: relative; overflow: hidden;
-  }
-  .hero-right::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(to right, var(--black) 0%, transparent 40%),
-      linear-gradient(to top, var(--black) 0%, transparent 30%);
-    z-index: 1;
-  }
-  .hero-img {
-    width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(30%) brightness(0.7);
-  }
-
-  .hero-stats {
-    position: absolute; bottom: 80px; right: 60px;
-    display: flex; gap: 40px; z-index: 2;
-  }
-  .stat { text-align: right; }
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.8rem; color: var(--gold); line-height: 1;
-  }
-  .stat-label {
-    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: rgba(245,242,237,0.45); margin-top: 4px;
-  }
-
-  /* RATING BADGE */
-  .rating-badge {
-    position: absolute; top: 160px; right: 60px; z-index: 3;
-    background: rgba(201,168,76,0.12);
-    border: 1px solid rgba(201,168,76,0.3);
-    padding: 18px 24px;
-    text-align: center;
-    backdrop-filter: blur(8px);
-  }
-  .rating-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3rem; color: var(--gold); line-height: 1;
-  }
-  .rating-stars { color: var(--gold); font-size: 0.9rem; margin: 4px 0; }
-  .rating-count { font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.5; }
-
-  /* ADDRESS BAR */
-  .address-bar {
-    background: var(--steel);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 60px;
-    border-top: 1px solid rgba(201,168,76,0.2);
-    border-bottom: 1px solid rgba(201,168,76,0.2);
-  }
-  .address-item { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
-  .address-icon { color: var(--gold); font-size: 1rem; }
-  .address-item a { color: var(--white); text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
-  .address-item a:hover { opacity: 1; color: var(--gold); }
-  .address-divider { width: 1px; height: 30px; background: rgba(255,255,255,0.1); }
-
-  /* SECTION BASE */
-  section { padding: 100px 60px; }
-  .section-tag {
-    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 14px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.4rem, 4vw, 3.8rem);
-    letter-spacing: 0.03em; line-height: 1;
-    margin-bottom: 20px;
-  }
-
-  /* SERVICES */
-  .services { background: var(--black); }
-  .services-header { max-width: 560px; margin-bottom: 60px; }
-  .services-header p { color: rgba(245,242,237,0.55); line-height: 1.7; margin-top: 16px; }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-  }
-
-  .service-card {
-    background: var(--steel);
-    padding: 36px 30px;
-    position: relative; overflow: hidden;
-    transition: background 0.3s;
-    cursor: default;
-  }
-  .service-card::after {
-    content: '';
-    position: absolute; bottom: 0; left: 0;
-    width: 0; height: 2px;
-    background: var(--gold);
-    transition: width 0.4s ease;
-  }
-  .service-card:hover { background: #2f3240; }
-  .service-card:hover::after { width: 100%; }
-
-  .service-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 0.85rem; letter-spacing: 0.15em;
-    color: var(--gold); opacity: 0.5; margin-bottom: 16px;
-  }
-  .service-name {
-    font-size: 0.95rem; font-weight: 500;
-    letter-spacing: 0.04em; margin-bottom: 10px;
-  }
-  .service-desc { font-size: 0.8rem; color: rgba(245,242,237,0.45); line-height: 1.6; }
-
-  /* ABOUT */
-  .about {
-    background: var(--steel);
-    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
-    align-items: center;
-  }
-  .about-content {}
-  .about-content p {
-    color: rgba(245,242,237,0.6); line-height: 1.8;
-    margin-top: 20px; margin-bottom: 32px;
-  }
-
-  .about-visual {
-    position: relative;
-  }
-  .about-img-wrap {
-    position: relative;
-  }
-  .about-img-wrap::before {
-    content: '';
-    position: absolute;
-    top: -20px; left: -20px;
-    width: 100%; height: 100%;
-    border: 2px solid var(--gold);
-    opacity: 0.3;
-    z-index: 0;
-  }
-  .about-img {
-    width: 100%; aspect-ratio: 4/3; object-fit: cover;
-    position: relative; z-index: 1;
-    filter: grayscale(20%);
-  }
-  .about-badge {
-    position: absolute; bottom: -20px; right: -20px; z-index: 2;
-    background: var(--gold); color: var(--black);
-    padding: 20px 24px; text-align: center;
-  }
-  .about-badge-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.2rem; line-height: 1;
-  }
-  .about-badge-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
-
-  /* REVIEW */
-  .reviews { background: var(--black); }
-  .reviews-header { margin-bottom: 50px; }
-  .reviews-header p { color: rgba(245,242,237,0.5); margin-top: 12px; }
-
-  .review-summary {
-    display: flex; align-items: center; gap: 60px;
-    background: var(--steel);
-    padding: 40px 50px;
-    margin-bottom: 40px;
-    border-left: 3px solid var(--gold);
-  }
-  .review-big-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 5rem; color: var(--gold); line-height: 1;
-  }
-  .review-meta {}
-  .review-stars-big { color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; }
-  .review-count { font-size: 0.8rem; opacity: 0.5; letter-spacing: 0.1em; }
-
-  .review-bars { flex: 1; }
-  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .bar-label { font-size: 0.75rem; opacity: 0.5; width: 12px; text-align: right; }
-  .bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); }
-  .bar-fill { height: 100%; background: var(--gold); }
-
-  .review-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    color: var(--gold); font-size: 0.82rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    text-decoration: none; font-weight: 500;
-    transition: gap 0.2s;
-  }
-  .review-cta::after { content: '→'; }
-  .review-cta:hover { gap: 16px; }
-
-  /* HOURS */
-  .hours-bar {
-    background: var(--steel);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 24px 60px;
-    border-top: 1px solid rgba(201,168,76,0.15);
-  }
-  .hours-status {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 0.85rem;
-  }
-  .status-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #4ade80;
-    animation: pulse-green 2s infinite;
-  }
-  @keyframes pulse-green {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
-    50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
-  }
-  .hours-label { opacity: 0.5; font-size: 0.78rem; }
-
-  /* CONTACT */
-  .contact { background: var(--black); padding: 80px 60px; }
-  .contact-inner {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
-  }
-  .contact h2.section-title { margin-bottom: 30px; }
-  .contact p { color: rgba(245,242,237,0.55); line-height: 1.7; margin-bottom: 36px; }
-
-  .contact-details { display: flex; flex-direction: column; gap: 20px; }
-  .contact-row {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-  .contact-row:last-child { border-bottom: none; }
-  .contact-icon { color: var(--gold); font-size: 1.1rem; margin-top: 2px; }
-  .contact-info { flex: 1; }
-  .contact-info-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.4; margin-bottom: 4px; }
-  .contact-info-val { font-size: 0.9rem; }
-  .contact-info-val a { color: var(--white); text-decoration: none; transition: color 0.2s; }
-  .contact-info-val a:hover { color: var(--gold); }
-
-  .map-placeholder {
-    background: var(--steel);
-    aspect-ratio: 4/3;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 14px; opacity: 0.6;
-    border: 1px solid rgba(201,168,76,0.15);
-  }
-  .map-placeholder .map-icon { font-size: 2.5rem; color: var(--gold); }
-  .map-placeholder p { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
-  .map-placeholder a {
-    color: var(--gold); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
-    text-decoration: none; border-bottom: 1px solid var(--gold);
-    padding-bottom: 2px;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--steel);
-    padding: 40px 60px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 1px solid rgba(201,168,76,0.15);
-  }
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.2rem; letter-spacing: 0.15em; color: var(--gold);
-  }
-  .footer-copy { font-size: 0.75rem; opacity: 0.35; letter-spacing: 0.05em; }
-  .footer-links { display: flex; gap: 28px; }
-  .footer-links a { color: var(--white); opacity: 0.45; font-size: 0.75rem; text-decoration: none; transition: opacity 0.2s; }
-  .footer-links a:hover { opacity: 1; color: var(--gold); }
-
-  /* ANIMATIONS */
-  .fade-up {
-    opacity: 0; transform: translateY(30px);
-    animation: fadeUp 0.7s ease forwards;
-  }
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .delay-1 { animation-delay: 0.15s; }
-  .delay-2 { animation-delay: 0.3s; }
-  .delay-3 { animation-delay: 0.45s; }
-  .delay-4 { animation-delay: 0.6s; }
-
-  /* ── HAMBURGER BUTTON ── */
-  .nav-hamburger {
-    display: none;
-    flex-direction: column; justify-content: center; gap: 5px;
-    width: 36px; height: 36px;
-    background: none; border: none; cursor: pointer; padding: 4px;
-  }
-  .nav-hamburger span {
-    display: block; width: 22px; height: 2px;
-    background: var(--white); border-radius: 2px;
-    transition: transform 0.3s, opacity 0.3s;
-    transform-origin: center;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  /* ── MOBILE DRAWER ── */
-  .mobile-menu {
-    display: none;
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(10,10,10,0.98);
-    z-index: 99;
-    flex-direction: column; align-items: center; justify-content: center;
-    gap: 36px;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.4rem; letter-spacing: 0.12em;
-    color: var(--white); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .mobile-menu a:hover { color: var(--gold); }
-  .mobile-menu .mobile-cta {
-    margin-top: 8px;
-    background: var(--gold); color: var(--black);
-    padding: 14px 36px; font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
-    font-weight: 500; text-decoration: none;
-  }
-  .mobile-close {
-    position: absolute; top: 24px; right: 24px;
-    background: none; border: none; color: var(--white);
-    font-size: 2rem; cursor: pointer; line-height: 1;
-  }
-
-  /* ── TABLET (≤ 1024px) ── */
-  @media (max-width: 1024px) {
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero-left { padding: 140px 40px 70px; }
-    .hero-stats { right: 40px; }
-    .rating-badge { right: 40px; }
-  }
-
-  /* ── MOBILE (≤ 768px) ── */
-  @media (max-width: 768px) {
-
-    /* Nav */
-    nav { padding: 18px 20px; }
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
-    .nav-hamburger { display: flex; }
-
-    /* Hero — stack, full bg */
-    .hero {
-      grid-template-columns: 1fr;
-      min-height: 100svh;
-      position: relative;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0, viewport-fit=cover">
+  <title>Colmore Tang Construction | Award-Winning Builders Birmingham | Broad Street Contractor</title>
+  <meta name="description" content="Colmore Tang Construction: trusted Birmingham main contractor for building, remediation, housing, passive fire protection. 4.3★ on Google. Call +44 121 369 8000. Based on Broad Street B15 1BJ.">
+  <meta name="keywords" content="construction company Birmingham, building contractors Midlands, building remediation, passive fire protection, housing development, construction management, Colmore Tang, Broad Street builders">
+  <meta name="author" content="Colmore Tang Construction Ltd">
+  <meta name="geo.region" content="GB-BIR">
+  <meta name="geo.placename" content="Birmingham">
+  <meta name="geo.position" content="52.4786;-1.9082">
+  <meta name="ICBM" content="52.4786, -1.9082">
+  <link rel="canonical" href="https://www.colmoretangconstruction.co.uk/">
+  <meta property="og:title" content="Colmore Tang Construction – Premier Builder Birmingham">
+  <meta property="og:description" content="Full-service construction, remediation & development. Google Rated 4.3★. Based on Broad Street, Birmingham. Call us today.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.colmoretangconstruction.co.uk/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Colmore Tang Construction – Birmingham Builders">
+  <meta name="twitter:description" content="4.3★ Google rating | Building, remediation, fire protection experts. Based in Birmingham B15 1BJ.">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2ed;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --steel: #2a2d35;
+      --mid: #6b6e78;
+      --accent: #d4521a;
     }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--white); text-decoration: none; font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold); color: var(--black);
+      border: none; padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; font-weight: 500;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 160px 60px 80px 60px;
+      position: relative; z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-tag::before {
+      content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 7vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1rem; line-height: 1.7;
+      color: rgba(245,242,237,0.6);
+      max-width: 400px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+    .btn-primary {
+      background: var(--gold); color: var(--black);
+      padding: 14px 32px; font-size: 0.82rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; border: none;
+      transition: background 0.2s, transform 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      color: var(--white); font-size: 0.82rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; opacity: 0.6;
+      transition: opacity 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary::after { content: '→'; }
+    .btn-secondary:hover { opacity: 1; }
+
     .hero-right {
-      position: absolute; inset: 0;
-      height: 100%;
+      position: relative; overflow: hidden;
     }
     .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
       background:
-        linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.92) 100%);
+        linear-gradient(to right, var(--black) 0%, transparent 40%),
+        linear-gradient(to top, var(--black) 0%, transparent 30%);
+      z-index: 1;
     }
-    .hero-left {
-      position: relative; z-index: 3;
-      padding: 110px 20px 80px;
-      justify-content: flex-end;
+    .hero-img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(30%) brightness(0.7);
     }
-    .hero-title {
-      font-size: clamp(3rem, 13vw, 5rem);
-    }
-    .hero-desc { font-size: 0.9rem; max-width: 100%; margin-bottom: 32px; }
-    .hero-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
-    .btn-primary { width: 100%; text-align: center; padding: 16px 24px; font-size: 0.85rem; }
-    .btn-secondary { font-size: 0.8rem; }
 
-    /* Rating badge — reposition */
-    .rating-badge {
-      top: auto; bottom: 90px; right: 20px;
-      padding: 12px 18px;
-    }
-    .rating-num { font-size: 2.2rem; }
-
-    /* Stats */
     .hero-stats {
-      display: none;
+      position: absolute; bottom: 80px; right: 60px;
+      display: flex; gap: 40px; z-index: 2;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(245,242,237,0.45); margin-top: 4px;
     }
 
-    /* Hours bar */
-    .hours-bar {
-      padding: 16px 20px;
-      flex-direction: column; gap: 8px; text-align: center;
-    }
-    .hours-label { display: none; }
-
-    /* Address bar */
-    .address-bar {
-      flex-direction: column; gap: 12px; padding: 20px;
+    /* RATING BADGE */
+    .rating-badge {
+      position: absolute; top: 160px; right: 60px; z-index: 3;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 18px 24px;
       text-align: center;
+      backdrop-filter: blur(8px);
     }
-    .address-item { justify-content: center; font-size: 0.78rem; }
-    .address-item a { word-break: break-word; }
-    .address-divider { display: none; }
+    .rating-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--gold); line-height: 1;
+    }
+    .rating-stars { color: var(--gold); font-size: 0.9rem; margin: 4px 0; }
+    .rating-count { font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.5; }
 
-    /* Sections */
-    section { padding: 60px 20px; }
-    .contact { padding: 60px 20px; }
+    /* ADDRESS BAR */
+    .address-bar {
+      background: var(--steel);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .address-item { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+    .address-icon { color: var(--gold); font-size: 1rem; }
+    .address-item a { color: var(--white); text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
+    .address-item a:hover { opacity: 1; color: var(--gold); }
+    .address-divider { width: 1px; height: 30px; background: rgba(255,255,255,0.1); }
 
-    /* Services */
-    .services-grid { grid-template-columns: 1fr; gap: 2px; }
-    .service-card { padding: 28px 22px; }
+    /* SECTION BASE */
+    section { padding: 100px 60px; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      letter-spacing: 0.03em; line-height: 1;
+      margin-bottom: 20px;
+    }
 
-    /* About */
+    /* SERVICES */
+    .services { background: var(--black); }
+    .services-header { max-width: 560px; margin-bottom: 60px; }
+    .services-header p { color: rgba(245,242,237,0.55); line-height: 1.7; margin-top: 16px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--steel);
+      padding: 36px 30px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+    .service-card:hover { background: #2f3240; }
+    .service-card:hover::after { width: 100%; }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.15em;
+      color: var(--gold); opacity: 0.5; margin-bottom: 16px;
+    }
+    .service-name {
+      font-size: 0.95rem; font-weight: 500;
+      letter-spacing: 0.04em; margin-bottom: 10px;
+    }
+    .service-desc { font-size: 0.8rem; color: rgba(245,242,237,0.45); line-height: 1.6; }
+
+    /* ABOUT */
     .about {
-      grid-template-columns: 1fr;
-      gap: 0; padding: 60px 20px;
+      background: var(--steel);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
     }
-    .about-visual { display: none; }
-    .about-content p:last-of-type { margin-bottom: 28px; }
+    .about-content p {
+      color: rgba(245,242,237,0.6); line-height: 1.8;
+      margin-top: 20px; margin-bottom: 32px;
+    }
 
-    /* Reviews */
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--gold);
+      opacity: 0.3;
+      z-index: 0;
+    }
+    .about-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      position: relative; z-index: 1;
+      filter: grayscale(20%);
+    }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px; z-index: 2;
+      background: var(--gold); color: var(--black);
+      padding: 20px 24px; text-align: center;
+    }
+    .about-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem; line-height: 1;
+    }
+    .about-badge-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+    /* REVIEW */
+    .reviews { background: var(--black); }
+    .reviews-header { margin-bottom: 50px; }
+    .reviews-header p { color: rgba(245,242,237,0.5); margin-top: 12px; }
+
     .review-summary {
-      flex-direction: column; gap: 28px;
-      padding: 24px 20px; align-items: flex-start;
+      display: flex; align-items: center; gap: 60px;
+      background: var(--steel);
+      padding: 40px 50px;
+      margin-bottom: 40px;
+      border-left: 3px solid var(--gold);
     }
-    .review-bars { width: 100%; }
+    .review-big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: var(--gold); line-height: 1;
+    }
+    .review-meta {}
+    .review-stars-big { color: var(--gold); font-size: 1.3rem; margin-bottom: 6px; }
+    .review-count { font-size: 0.8rem; opacity: 0.5; letter-spacing: 0.1em; }
 
-    /* Contact */
-    .contact-inner { grid-template-columns: 1fr; gap: 0; }
-    .map-placeholder { display: none; }
-    .contact p { margin-bottom: 24px; }
+    .review-bars { flex: 1; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .bar-label { font-size: 0.75rem; opacity: 0.5; width: 12px; text-align: right; }
+    .bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); }
+    .bar-fill { height: 100%; background: var(--gold); }
 
-    /* Footer */
+    .review-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold); font-size: 0.82rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; font-weight: 500;
+      transition: gap 0.2s;
+    }
+    .review-cta::after { content: '→'; }
+    .review-cta:hover { gap: 16px; }
+
+    /* HOURS */
+    .hours-bar {
+      background: var(--steel);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 60px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .hours-status {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80;
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+    }
+    .hours-label { opacity: 0.5; font-size: 0.78rem; }
+
+    /* CONTACT */
+    .contact { background: var(--black); padding: 80px 60px; }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .contact h2.section-title { margin-bottom: 30px; }
+    .contact p { color: rgba(245,242,237,0.55); line-height: 1.7; margin-bottom: 36px; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-icon { color: var(--gold); font-size: 1.1rem; margin-top: 2px; }
+    .contact-info { flex: 1; }
+    .contact-info-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.4; margin-bottom: 4px; }
+    .contact-info-val { font-size: 0.9rem; }
+    .contact-info-val a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+    .contact-info-val a:hover { color: var(--gold); }
+
+    .map-placeholder {
+      background: var(--steel);
+      aspect-ratio: 4/3;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 14px; opacity: 0.6;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .map-placeholder .map-icon { font-size: 2.5rem; color: var(--gold); }
+    .map-placeholder p { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+    .map-placeholder a {
+      color: var(--gold); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    /* FOOTER */
     footer {
-      flex-direction: column; gap: 16px;
-      text-align: center; padding: 32px 20px;
+      background: var(--steel);
+      padding: 40px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(201,168,76,0.15);
     }
-    .footer-links { flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; letter-spacing: 0.15em; color: var(--gold);
+    }
+    .footer-copy { font-size: 0.75rem; opacity: 0.35; letter-spacing: 0.05em; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { color: var(--white); opacity: 0.45; font-size: 0.75rem; text-decoration: none; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; color: var(--gold); }
 
-    /* Section titles */
-    .section-title { font-size: clamp(2rem, 8vw, 3rem); }
-  }
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
 
-  /* ── SMALL PHONES (≤ 380px) ── */
-  @media (max-width: 380px) {
-    .hero-title { font-size: 2.8rem; }
-    .rating-badge { display: none; }
-    .hero-left { padding: 100px 16px 70px; }
-    section { padding: 50px 16px; }
-    .contact { padding: 50px 16px; }
-    .address-bar { padding: 16px; }
-  }
-</style>
+    /* MOBILE STYLES */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10,10,10,0.98);
+      z-index: 99;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem; letter-spacing: 0.12em;
+      color: var(--white); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .mobile-cta {
+      margin-top: 8px;
+      background: var(--gold); color: var(--black);
+      padding: 14px 36px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none;
+    }
+    .mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: none; color: var(--white);
+      font-size: 2rem; cursor: pointer; line-height: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-left { padding: 140px 40px 70px; }
+      .hero-stats { right: 40px; }
+      .rating-badge { right: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; min-height: 100svh; position: relative; }
+      .hero-right { position: absolute; inset: 0; height: 100%; }
+      .hero-right::before { background: linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.92) 100%); }
+      .hero-left { position: relative; z-index: 3; padding: 110px 20px 80px; justify-content: flex-end; }
+      .hero-title { font-size: clamp(3rem, 13vw, 5rem); }
+      .hero-desc { font-size: 0.9rem; max-width: 100%; margin-bottom: 32px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .btn-primary { width: 100%; text-align: center; padding: 16px 24px; }
+      .rating-badge { top: auto; bottom: 90px; right: 20px; padding: 12px 18px; }
+      .hero-stats { display: none; }
+      .hours-bar { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
+      .address-bar { flex-direction: column; gap: 12px; padding: 20px; text-align: center; }
+      .address-divider { display: none; }
+      section { padding: 60px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; gap: 0; }
+      .about-visual { display: none; }
+      .review-summary { flex-direction: column; gap: 28px; padding: 24px 20px; align-items: flex-start; }
+      .review-bars { width: 100%; }
+      .contact-inner { grid-template-columns: 1fr; gap: 0; }
+      .map-placeholder { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -586,7 +514,6 @@
   <a href="tel:+441213698000" class="mobile-cta">📞 Call Us Now</a>
 </div>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">Colmore Tang</div>
   <ul class="nav-links">
@@ -601,7 +528,7 @@
   </button>
 </nav>
 
-<!-- HERO -->
+<!-- HERO SECTION (structured) -->
 <section class="hero">
   <div class="hero-left">
     <div class="hero-tag fade-up">Birmingham's Premier Builder</div>
@@ -613,240 +540,130 @@
     </div>
   </div>
   <div class="hero-right">
-    <img class="hero-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Construction site Birmingham" onerror="this.style.background='#1a1d24';this.removeAttribute('src')">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Colmore Tang construction site Birmingham UK" onerror="this.style.background='#1a1d24';this.removeAttribute('src')">
     <div class="rating-badge fade-up delay-2">
       <div class="rating-num">4.3</div>
       <div class="rating-stars">★★★★☆</div>
       <div class="rating-count">15 Google Reviews</div>
     </div>
     <div class="hero-stats fade-up delay-4">
-      <div class="stat">
-        <div class="stat-num">15+</div>
-        <div class="stat-label">Services</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">4.3★</div>
-        <div class="stat-label">Rating</div>
-      </div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Services</div></div>
+      <div class="stat"><div class="stat-num">4.3★</div><div class="stat-label">Rating</div></div>
     </div>
   </div>
 </section>
 
-<!-- HOURS + ADDRESS BAR -->
+<!-- HOURS + ADDRESS BAR (LocalBusiness signals) -->
 <div class="hours-bar">
-  <div class="hours-status">
-    <div class="status-dot"></div>
-    <span>Open Now</span>
-    <span style="opacity:0.4; margin-left:4px;">· Closes 5:00 PM</span>
-  </div>
+  <div class="hours-status"><div class="status-dot"></div><span>Open Now</span><span style="opacity:0.4; margin-left:4px;">· Closes 5:00 PM</span></div>
   <span class="hours-label">Mon–Fri · Professional Construction Services</span>
-  <a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank" style="color:var(--gold);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;">Get Directions →</a>
+  <a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank" rel="noopener" style="color:var(--gold);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;">Get Directions →</a>
 </div>
 
 <div class="address-bar">
-  <div class="address-item">
-    <span class="address-icon">📍</span>
-    <a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank">Colmore Tang House, Broad St, Birmingham B15 1BJ</a>
-  </div>
+  <div class="address-item"><span class="address-icon">📍</span><a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank" rel="noopener">Colmore Tang House, Broad St, Birmingham B15 1BJ</a></div>
   <div class="address-divider"></div>
-  <div class="address-item">
-    <span class="address-icon">📞</span>
-    <a href="tel:+441213698000">+44 121 369 8000</a>
-  </div>
+  <div class="address-item"><span class="address-icon">📞</span><a href="tel:+441213698000">+44 121 369 8000</a></div>
   <div class="address-divider"></div>
-  <div class="address-item">
-    <span class="address-icon">⭐</span>
-    <span>4.3 / 5 · 15 Reviews on Google</span>
-  </div>
+  <div class="address-item"><span class="address-icon">⭐</span><span>4.3 / 5 · 15 Reviews on Google</span></div>
 </div>
 
-<!-- SERVICES -->
+<!-- SERVICES SECTION -->
 <section class="services" id="services">
-  <div class="services-header">
-    <div class="section-tag">What We Do</div>
-    <h2 class="section-title">Comprehensive Construction Services</h2>
-    <p>From groundbreaking to completion, we manage every phase of your project with expertise, precision, and professionalism.</p>
-  </div>
+  <div class="services-header"><div class="section-tag">What We Do</div><h2 class="section-title">Comprehensive Construction Services</h2><p>From groundbreaking to completion, we manage every phase of your project with expertise, precision, and professionalism.</p></div>
   <div class="services-grid">
-    <div class="service-card">
-      <div class="service-num">01</div>
-      <div class="service-name">Building & Construction</div>
-      <div class="service-desc">Full-cycle construction delivery from concept to handover, residential and commercial.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">02</div>
-      <div class="service-name">Building Remediation</div>
-      <div class="service-desc">Remediation of existing structures to restore safety, compliance, and longevity.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">03</div>
-      <div class="service-name">Construction Management</div>
-      <div class="service-desc">Expert project oversight ensuring timelines, budgets, and quality are delivered.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">04</div>
-      <div class="service-name">Design & Engineering</div>
-      <div class="service-desc">Integrated design and engineering solutions tailored to your project needs.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">05</div>
-      <div class="service-name">Passive Fire Protection</div>
-      <div class="service-desc">Specialist fire safety systems to protect people and property.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">06</div>
-      <div class="service-name">Housing Development</div>
-      <div class="service-desc">Residential development from planning through to completed homes.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">07</div>
-      <div class="service-name">Project Management</div>
-      <div class="service-desc">Dedicated project management teams ensuring nothing falls through the cracks.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">08</div>
-      <div class="service-name">Remediation Works</div>
-      <div class="service-desc">Specialist remediation addressing structural, environmental, and safety issues.</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">09</div>
-      <div class="service-name">Training & Development</div>
-      <div class="service-desc">Professional training programmes for construction and safety standards.</div>
-    </div>
+    <div class="service-card"><div class="service-num">01</div><div class="service-name">Building & Construction</div><div class="service-desc">Full-cycle construction delivery from concept to handover, residential and commercial.</div></div>
+    <div class="service-card"><div class="service-num">02</div><div class="service-name">Building Remediation</div><div class="service-desc">Remediation of existing structures to restore safety, compliance, and longevity.</div></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-name">Construction Management</div><div class="service-desc">Expert project oversight ensuring timelines, budgets, and quality are delivered.</div></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-name">Design & Engineering</div><div class="service-desc">Integrated design and engineering solutions tailored to your project needs.</div></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-name">Passive Fire Protection</div><div class="service-desc">Specialist fire safety systems to protect people and property.</div></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-name">Housing Development</div><div class="service-desc">Residential development from planning through to completed homes.</div></div>
+    <div class="service-card"><div class="service-num">07</div><div class="service-name">Project Management</div><div class="service-desc">Dedicated project management teams ensuring nothing falls through the cracks.</div></div>
+    <div class="service-card"><div class="service-num">08</div><div class="service-name">Remediation Works</div><div class="service-desc">Specialist remediation addressing structural, environmental, and safety issues.</div></div>
+    <div class="service-card"><div class="service-num">09</div><div class="service-name">Training & Development</div><div class="service-desc">Professional training programmes for construction and safety standards.</div></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <div class="about-content">
-    <div class="section-tag">Who We Are</div>
-    <h2 class="section-title">Built on Expertise. Driven by Results.</h2>
-    <p>Colmore Tang Construction is a Birmingham-based main contractor delivering high-quality building, remediation, and development projects across the Midlands. Headquartered on Broad Street, we combine deep technical expertise with a commitment to community and client satisfaction.</p>
-    <p>From residential development to passive fire protection and rescue services, our multidisciplinary team handles projects of all scales — always with the same dedication to quality and compliance.</p>
-    <a href="tel:+441213698000" class="btn-primary">Get in Touch</a>
-  </div>
-  <div class="about-visual">
-    <div class="about-img-wrap">
-      <img class="about-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Construction work" onerror="this.style.background='#2a2d35';this.removeAttribute('src')">
-      <div class="about-badge">
-        <div class="about-badge-num">15+</div>
-        <div class="about-badge-label">Services Offered</div>
-      </div>
-    </div>
-  </div>
+  <div class="about-content"><div class="section-tag">Who We Are</div><h2 class="section-title">Built on Expertise. Driven by Results.</h2><p>Colmore Tang Construction is a Birmingham-based main contractor delivering high-quality building, remediation, and development projects across the Midlands. Headquartered on Broad Street, we combine deep technical expertise with a commitment to community and client satisfaction.</p><p>From residential development to passive fire protection and rescue services, our multidisciplinary team handles projects of all scales — always with the same dedication to quality and compliance.</p><a href="tel:+441213698000" class="btn-primary">Get in Touch</a></div>
+  <div class="about-visual"><div class="about-img-wrap"><img class="about-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Construction team Colmore Tang Birmingham" onerror="this.style.background='#2a2d35';this.removeAttribute('src')"><div class="about-badge"><div class="about-badge-num">15+</div><div class="about-badge-label">Services Offered</div></div></div></div>
 </section>
 
-<!-- REVIEWS -->
+<!-- REVIEWS with local business schema support -->
 <section class="reviews" id="reviews">
-  <div class="reviews-header">
-    <div class="section-tag">Reputation</div>
-    <h2 class="section-title">Google Reviews</h2>
-    <p>Rated by clients on Google Business Profile.</p>
-  </div>
-  <div class="review-summary">
-    <div>
-      <div class="review-big-num">4.3</div>
-      <div class="review-stars-big">★★★★☆</div>
-      <div class="review-count">Based on 15 reviews</div>
-    </div>
-    <div class="review-bars">
-      <div class="bar-row">
-        <span class="bar-label">5</span>
-        <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span class="bar-label">4</span>
-        <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span class="bar-label">3</span>
-        <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span class="bar-label">2</span>
-        <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
-      </div>
-      <div class="bar-row">
-        <span class="bar-label">1</span>
-        <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
-      </div>
-    </div>
-    <div>
-      <p style="font-size:0.85rem;opacity:0.55;margin-bottom:20px;line-height:1.6;">Have you worked with us? Share your experience on Google.</p>
-      <a class="review-cta" href="https://search.google.com/local/writereview?placeid=ChIJ" target="_blank">Leave a Review</a>
-    </div>
-  </div>
+  <div class="reviews-header"><div class="section-tag">Reputation</div><h2 class="section-title">Google Reviews</h2><p>Rated by clients on Google Business Profile.</p></div>
+  <div class="review-summary"><div><div class="review-big-num">4.3</div><div class="review-stars-big">★★★★☆</div><div class="review-count">Based on 15 reviews</div></div><div class="review-bars"><div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></div><div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></div><div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div><div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div></div><div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div></div></div><div><p style="font-size:0.85rem;opacity:0.55;margin-bottom:20px;line-height:1.6;">Have you worked with us? Share your experience on Google.</p><a class="review-cta" href="https://search.google.com/local/writereview?placeid=ChIJ" target="_blank" rel="noopener noreferrer">Leave a Review</a></div></div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT & FOOTER -->
 <section class="contact" id="contact">
-  <div class="contact-inner">
-    <div>
-      <div class="section-tag">Get In Touch</div>
-      <h2 class="section-title">Start Your Project Today</h2>
-      <p>Ready to discuss your construction, remediation, or development needs? Our team is available Monday through Friday. Reach out — we'd love to hear about your project.</p>
-      <div class="contact-details">
-        <div class="contact-row">
-          <div class="contact-icon">📞</div>
-          <div class="contact-info">
-            <div class="contact-info-label">Phone</div>
-            <div class="contact-info-val"><a href="tel:+441213698000">+44 121 369 8000</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon">📍</div>
-          <div class="contact-info">
-            <div class="contact-info-label">Address</div>
-            <div class="contact-info-val"><a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank">Colmore Tang House, Broadway, Broad St, Birmingham B15 1BJ, UK</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon">🕐</div>
-          <div class="contact-info">
-            <div class="contact-info-label">Hours</div>
-            <div class="contact-info-val">Open · Closes 5:00 PM</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="map-placeholder">
-      <div class="map-icon">📍</div>
-      <p>Broad Street, Birmingham</p>
-      <p style="font-size:0.7rem;margin-top:-8px;opacity:0.4;">B15 1BJ, United Kingdom</p>
-      <a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank">View on Google Maps</a>
-    </div>
-  </div>
+  <div class="contact-inner"><div><div class="section-tag">Get In Touch</div><h2 class="section-title">Start Your Project Today</h2><p>Ready to discuss your construction, remediation, or development needs? Our team is available Monday through Friday. Reach out — we'd love to hear about your project.</p><div class="contact-details"><div class="contact-row"><div class="contact-icon">📞</div><div class="contact-info"><div class="contact-info-label">Phone</div><div class="contact-info-val"><a href="tel:+441213698000">+44 121 369 8000</a></div></div></div><div class="contact-row"><div class="contact-icon">📍</div><div class="contact-info"><div class="contact-info-label">Address</div><div class="contact-info-val"><a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank" rel="noopener">Colmore Tang House, Broadway, Broad St, Birmingham B15 1BJ, UK</a></div></div></div><div class="contact-row"><div class="contact-icon">🕐</div><div class="contact-info"><div class="contact-info-label">Hours</div><div class="contact-info-val">Open · Closes 5:00 PM</div></div></div></div></div><div class="map-placeholder"><div class="map-icon">📍</div><p>Broad Street, Birmingham</p><p style="font-size:0.7rem;margin-top:-8px;opacity:0.4;">B15 1BJ, United Kingdom</p><a href="https://maps.google.com/?q=Colmore+Tang+House+Birmingham" target="_blank" rel="noopener">View on Google Maps</a></div></div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">Colmore Tang Construction</div>
-  <div class="footer-copy">© 2025 Colmore Tang Construction Ltd · Birmingham</div>
-  <div class="footer-links">
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="tel:+441213698000">Call</a>
-  </div>
-</footer>
+<footer><div class="footer-logo">Colmore Tang Construction</div><div class="footer-copy">© 2025 Colmore Tang Construction Ltd · Birmingham</div><div class="footer-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="tel:+441213698000">Call</a></div></footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ConstructionCompany",
+  "name": "Colmore Tang Construction",
+  "alternateName": "Colmore Tang",
+  "url": "https://www.colmoretangconstruction.co.uk",
+  "logo": "https://www.colmoretangconstruction.co.uk/logo.png",
+  "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80",
+  "description": "Birmingham-based main contractor specialising in construction, building remediation, passive fire protection, housing development, and construction management.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Colmore Tang House, Broad Street",
+    "addressLocality": "Birmingham",
+    "addressRegion": "West Midlands",
+    "postalCode": "B15 1BJ",
+    "addressCountry": "UK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 52.4786,
+    "longitude": -1.9082
+  },
+  "telephone": "+441213698000",
+  "email": "info@colmoretang.co.uk",
+  "openingHours": "Mo-Fr 09:00-17:00",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.3",
+    "reviewCount": "15",
+    "bestRating": "5"
+  },
+  "priceRange": "$$",
+  "sameAs": [
+    "https://www.google.com/maps?cid=YOUR_PLACE_ID",
+    "https://www.linkedin.com/company/colmore-tang"
+  ],
+  "areaServed": {
+    "@type": "City",
+    "name": "Birmingham and Midlands"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Construction Services",
+    "itemListElement": [
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Building & Construction"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Building Remediation"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Passive Fire Protection"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Housing Development"}}
+    ]
+  }
+}
+</script>
 
 <script>
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileClose = document.getElementById('mobileClose');
   const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-cta');
-
-  function openMenu() {
-    mobileMenu.classList.add('open');
-    hamburger.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
+  function openMenu() { mobileMenu.classList.add('open'); hamburger.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeMenu() { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); document.body.style.overflow = ''; }
   hamburger.addEventListener('click', openMenu);
   mobileClose.addEventListener('click', closeMenu);
   mobileLinks.forEach(l => l.addEventListener('click', closeMenu));
